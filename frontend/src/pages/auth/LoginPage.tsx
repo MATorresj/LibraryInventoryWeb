@@ -82,7 +82,7 @@ const LoginPage = () => {
         >
           {/* Mobile logo */}
           <div className="flex flex-col items-center mb-8 lg:hidden">
-            <div className="flex h-14 w-14 items-center justify-center rounded-xl gradient-brand mb-3 p-2">
+            <div className="flex h-24 w-24 items-center justify-center rounded-2xl gradient-brand mb-3 p-3">
               <img src="/logo.png" alt="Hermanos en Cristo Bello" className="h-full w-full object-contain" />
             </div>
             <h1 className="font-display text-2xl text-foreground">Biblioteca Digital</h1>

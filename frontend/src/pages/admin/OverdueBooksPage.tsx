@@ -112,63 +112,77 @@ const OverdueBooksPage = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
                 className={cn(
-                  'flex items-center gap-4 rounded-xl border p-4 shadow-card transition-all',
+                  'rounded-xl border bg-card shadow-card overflow-hidden transition-all',
                   isCritical
-                    ? 'border-destructive/40 gradient-card-warm'
+                    ? 'border-destructive/30'
                     : isOverdue
-                    ? 'border-destructive/20 gradient-card-warm'
-                    : 'border-border/50 gradient-card-blue'
+                    ? 'border-destructive/20'
+                    : 'border-primary/20'
                 )}
               >
-                {/* Book cover */}
-                <div className="shrink-0 w-12 h-16 rounded-lg overflow-hidden bg-muted">
-                  {loan.bookImageUrl ? (
-                    <img src={loan.bookImageUrl} alt={loan.bookTitle} className="h-full w-full object-cover" />
-                  ) : (
-                    <div className="h-full w-full flex items-center justify-center gradient-card-blue">
-                      <BookOpen className="h-5 w-5 text-brand-blue/40" />
-                    </div>
-                  )}
-                </div>
+                {/* Accent bar top */}
+                <div className={cn(
+                  'h-1 w-full',
+                  isCritical ? 'bg-destructive' : isOverdue ? 'bg-destructive/60' : 'bg-primary'
+                )} />
 
-                {/* Info */}
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap mb-1">
-                    <p className="font-body text-sm font-semibold text-foreground">{loan.bookTitle}</p>
+                <div className="flex gap-3 p-4">
+                  {/* Book cover */}
+                  <div className="shrink-0 w-20 self-stretch min-h-[8rem] rounded-lg overflow-hidden bg-muted">
+                    {loan.bookImageUrl ? (
+                      <img src={loan.bookImageUrl} alt={loan.bookTitle} className="h-full w-full object-cover" />
+                    ) : (
+                      <div className="h-full w-full flex items-center justify-center gradient-card-blue">
+                        <BookOpen className="h-6 w-6 text-brand-blue/40" />
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Info */}
+                  <div className="flex-1 min-w-0">
+                    <p className="font-body text-sm font-bold text-foreground line-clamp-2 leading-snug">{loan.bookTitle}</p>
+                    <p className="font-body text-xs text-muted-foreground mt-0.5">{loan.bookAuthor}</p>
+
+                    {/* Urgency badge */}
                     <span className={cn(
-                      'rounded-full px-2.5 py-0.5 font-body text-xs font-semibold text-white',
-                      isOverdue ? 'bg-destructive' : 'bg-orange-500'
+                      'inline-block mt-2 rounded-lg px-2.5 py-1 font-body text-xs font-semibold border',
+                      isCritical
+                        ? 'bg-destructive/15 text-destructive border-destructive/30'
+                        : isOverdue
+                        ? 'bg-destructive/10 text-destructive/90 border-destructive/20'
+                        : 'bg-primary/10 text-primary border-primary/20'
                     )}>
                       {getLoanStatusMessage(loan.daysUntilDue)}
                     </span>
-                  </div>
-                  <p className="font-body text-xs text-muted-foreground">{loan.bookAuthor}</p>
-                  <p className="font-body text-xs text-foreground/70 mt-1">
-                    Prestado a: <span className="font-semibold">{loan.userName}</span>
-                    {loan.userEmail && <span className="text-muted-foreground"> · {loan.userEmail}</span>}
-                  </p>
-                  <p className="font-body text-xs text-muted-foreground">
-                    Vence: {formatTimestamp(loan.expirationDate)}
-                  </p>
-                </div>
 
-                {/* Email button */}
-                <button
-                  onClick={() => handleSendReminder(loan)}
-                  disabled={sendingEmail === key}
-                  className={cn(
-                    'flex shrink-0 h-9 w-9 items-center justify-center rounded-xl transition-colors',
-                    isOverdue
-                      ? 'bg-destructive/10 text-destructive hover:bg-destructive/20'
-                      : 'bg-primary/10 text-primary hover:bg-primary/20'
-                  )}
-                  title="Enviar recordatorio por email"
-                >
-                  {sendingEmail === key
-                    ? <Loader2 className="h-4 w-4 animate-spin" />
-                    : <Mail className="h-4 w-4" />
-                  }
-                </button>
+                    {/* User info */}
+                    <div className="mt-2 space-y-0.5">
+                      <p className="font-body text-xs font-semibold text-foreground">{loan.userName}</p>
+                      <p className="font-body text-xs text-muted-foreground truncate">{loan.userEmail}</p>
+                      <p className="font-body text-xs text-muted-foreground">
+                        Vence: <span className="font-medium text-foreground/70">{formatTimestamp(loan.expirationDate)}</span>
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Email button */}
+                  <button
+                    onClick={() => handleSendReminder(loan)}
+                    disabled={sendingEmail === key}
+                    className={cn(
+                      'flex shrink-0 self-start h-9 w-9 items-center justify-center rounded-xl transition-colors mt-0.5',
+                      isOverdue
+                        ? 'bg-destructive/10 text-destructive hover:bg-destructive/20'
+                        : 'bg-primary/10 text-primary hover:bg-primary/20'
+                    )}
+                    title="Enviar recordatorio por email"
+                  >
+                    {sendingEmail === key
+                      ? <Loader2 className="h-4 w-4 animate-spin" />
+                      : <Mail className="h-4 w-4" />
+                    }
+                  </button>
+                </div>
               </motion.div>
             );
           })}

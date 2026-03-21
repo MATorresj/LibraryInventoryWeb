@@ -5,8 +5,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ["'Instrument Serif'", 'serif'],
-        body: ["'Plus Jakarta Sans'", 'sans-serif'],
+        display: ["'Nunito'", 'sans-serif'],
+        body: ["'Nunito'", 'sans-serif'],
       },
       colors: {
         border: 'hsl(var(--border))',

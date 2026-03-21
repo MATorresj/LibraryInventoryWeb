@@ -27,7 +27,7 @@ const SearchBar = ({ value, onChange, placeholder = 'Buscar por título, autor o
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         placeholder={placeholder}
-        className="w-full bg-transparent py-4 pl-12 pr-4 font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+        className="w-full bg-transparent py-4 pl-12 pr-4 font-body text-base md:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
       />
     </motion.div>
   );

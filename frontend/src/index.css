@@ -4,32 +4,33 @@
 
 @layer base {
   :root {
-    --background: 40 33% 97%;
-    --foreground: 220 30% 15%;
-    --card: 40 25% 99%;
-    --card-foreground: 220 30% 15%;
-    --primary: 207 50% 33%;
+    /* Palette based on logo: navy · teal · sky blue · white */
+    --background: 210 50% 98%;
+    --foreground: 222 60% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 60% 15%;
+    --primary: 194 65% 38%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 40 20% 93%;
-    --secondary-foreground: 220 20% 30%;
-    --muted: 40 15% 94%;
-    --muted-foreground: 220 15% 50%;
-    --accent: 42 60% 85%;
-    --accent-foreground: 220 30% 15%;
-    --destructive: 12 60% 55%;
+    --secondary: 205 45% 92%;
+    --secondary-foreground: 222 50% 25%;
+    --muted: 210 35% 95%;
+    --muted-foreground: 215 20% 50%;
+    --accent: 191 55% 88%;
+    --accent-foreground: 222 60% 15%;
+    --destructive: 0 70% 55%;
     --destructive-foreground: 0 0% 100%;
-    --success: 145 30% 42%;
+    --success: 145 45% 40%;
     --success-foreground: 0 0% 100%;
-    --border: 220 10% 90%;
-    --input: 40 25% 96%;
-    --ring: 207 50% 33%;
+    --border: 210 25% 88%;
+    --input: 210 40% 96%;
+    --ring: 194 65% 38%;
     --radius: 0.75rem;
 
-    --brand-teal: 175 55% 40%;
-    --brand-blue: 207 50% 33%;
-    --brand-purple: 260 35% 50%;
-    --brand-warm: 25 70% 55%;
-    --brand-gold: 42 75% 55%;
+    /* Brand colors from logo */
+    --brand-navy: 226 68% 18%;
+    --brand-teal: 192 62% 27%;
+    --brand-blue: 194 65% 38%;
+    --brand-sky: 191 62% 61%;
 
     --shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
     --shadow-hover: 0 20px 40px -15px rgba(0,0,0,0.1);
@@ -37,25 +38,30 @@
   }
 
   .dark {
-    --background: 220 25% 8%;
-    --foreground: 40 20% 92%;
-    --card: 220 25% 11%;
-    --card-foreground: 40 20% 92%;
-    --primary: 207 55% 55%;
-    --primary-foreground: 220 25% 8%;
-    --secondary: 220 20% 18%;
-    --secondary-foreground: 40 15% 85%;
-    --muted: 220 20% 15%;
-    --muted-foreground: 220 15% 55%;
-    --accent: 42 40% 30%;
-    --accent-foreground: 40 20% 92%;
-    --destructive: 12 55% 50%;
+    --background: 222 45% 8%;
+    --foreground: 210 25% 92%;
+    --card: 222 40% 11%;
+    --card-foreground: 210 25% 92%;
+    --primary: 193 60% 55%;
+    --primary-foreground: 222 45% 8%;
+    --secondary: 220 30% 18%;
+    --secondary-foreground: 210 20% 82%;
+    --muted: 220 30% 14%;
+    --muted-foreground: 215 15% 55%;
+    --accent: 222 50% 22%;
+    --accent-foreground: 210 25% 92%;
+    --destructive: 0 60% 50%;
     --destructive-foreground: 0 0% 100%;
-    --success: 145 30% 45%;
+    --success: 145 40% 45%;
     --success-foreground: 0 0% 100%;
-    --border: 220 15% 22%;
-    --input: 220 20% 15%;
-    --ring: 207 55% 55%;
+    --border: 220 20% 22%;
+    --input: 220 30% 14%;
+    --ring: 193 60% 55%;
+
+    --brand-navy: 226 68% 35%;
+    --brand-teal: 192 55% 40%;
+    --brand-blue: 193 60% 55%;
+    --brand-sky: 191 65% 70%;
 
     --shadow-card: 0 1px 3px rgba(0,0,0,0.2), 0 1px 2px rgba(0,0,0,0.15);
     --shadow-hover: 0 20px 40px -15px rgba(0,0,0,0.4);
@@ -73,58 +79,53 @@
   }
 
   .font-display {
-    font-family: 'Instrument Serif', serif;
-    letter-spacing: -0.02em;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
 
   .font-body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    letter-spacing: -0.01em;
+    font-family: 'Nunito', sans-serif;
+    letter-spacing: 0;
   }
 }
 
+/* Safe area padding for mobile sidebar header */
+.sidebar-safe-top {
+  padding-top: max(1.25rem, env(safe-area-inset-top));
+  padding-bottom: 1.25rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
 @layer utilities {
-  /* Gradients */
+  /* Gradients — logo palette: navy · teal · sky blue */
   .gradient-brand {
     background: linear-gradient(135deg,
-      hsl(var(--brand-teal)),
+      hsl(var(--brand-navy)),
       hsl(var(--brand-blue)),
-      hsl(var(--brand-purple))
-    );
-  }
-
-  .gradient-warm {
-    background: linear-gradient(135deg,
-      hsl(var(--brand-warm)),
-      hsl(var(--brand-gold))
+      hsl(var(--brand-sky))
     );
   }
 
   .gradient-card-blue {
     background: linear-gradient(135deg,
       hsl(var(--brand-blue) / 0.10),
-      hsl(var(--brand-teal) / 0.05)
-    );
-  }
-
-  .gradient-card-warm {
-    background: linear-gradient(135deg,
-      hsl(var(--brand-warm) / 0.10),
-      hsl(var(--brand-gold) / 0.05)
-    );
-  }
-
-  .gradient-card-purple {
-    background: linear-gradient(135deg,
-      hsl(var(--brand-purple) / 0.10),
-      hsl(var(--brand-blue) / 0.05)
+      hsl(var(--brand-sky) / 0.05)
     );
   }
 
   .gradient-card-teal {
     background: linear-gradient(135deg,
-      hsl(var(--brand-teal) / 0.10),
-      hsl(var(--success) / 0.05)
+      hsl(var(--brand-teal) / 0.12),
+      hsl(var(--brand-blue) / 0.05)
+    );
+  }
+
+  .gradient-card-navy {
+    background: linear-gradient(135deg,
+      hsl(var(--brand-navy) / 0.10),
+      hsl(var(--brand-teal) / 0.05)
     );
   }
 
@@ -143,7 +144,7 @@
     inset: 0;
     padding: 1px;
     border-radius: inherit;
-    background: linear-gradient(135deg, hsl(var(--brand-teal) / 0.4), hsl(var(--brand-blue) / 0.2), hsl(var(--brand-purple) / 0.4));
+    background: linear-gradient(135deg, hsl(var(--brand-navy) / 0.4), hsl(var(--brand-blue) / 0.3), hsl(var(--brand-sky) / 0.4));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
@@ -152,13 +153,12 @@
   }
 
   .glow-primary {
-    box-shadow: 0 0 20px hsl(var(--brand-blue) / 0.15),
-                0 0 40px hsl(var(--brand-teal) / 0.08);
+    box-shadow: 0 0 20px hsl(var(--brand-blue) / 0.20),
+                0 0 40px hsl(var(--brand-sky) / 0.10);
   }
 
-  .glow-warm {
-    box-shadow: 0 0 20px hsl(var(--brand-warm) / 0.15),
-                0 0 40px hsl(var(--brand-gold) / 0.08);
+  .text-brand-navy {
+    color: hsl(var(--brand-navy));
   }
 
   .text-brand-blue {
@@ -169,16 +169,12 @@
     color: hsl(var(--brand-teal));
   }
 
-  .text-brand-purple {
-    color: hsl(var(--brand-purple));
+  .text-brand-sky {
+    color: hsl(var(--brand-sky));
   }
 
-  .text-brand-warm {
-    color: hsl(var(--brand-warm));
-  }
-
-  .text-brand-gold {
-    color: hsl(var(--brand-gold));
+  .bg-brand-navy {
+    background-color: hsl(var(--brand-navy));
   }
 
   .bg-brand-teal {
