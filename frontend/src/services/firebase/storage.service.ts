@@ -1,18 +1,25 @@
-import { ref, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage';
-import { storage } from './config';
+const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
 
 export const uploadBookImage = async (file: File, bookId: string): Promise<string> => {
-  const extension = file.name.split('.').pop();
-  const storageRef = ref(storage, `book_images/${bookId}.${extension}`);
-  await uploadBytes(storageRef, file);
-  return getDownloadURL(storageRef);
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('upload_preset', UPLOAD_PRESET);
+  formData.append('public_id', `${bookId}_${Date.now()}`);
+  formData.append('folder', 'biblioteca-iglesia');
+
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
+    method: 'POST',
+    body: formData,
+  });
+
+  if (!res.ok) throw new Error('Error al subir imagen');
+
+  const data = await res.json();
+  return data.secure_url as string;
 };
 
-export const deleteBookImage = async (imageUrl: string): Promise<void> => {
-  try {
-    const storageRef = ref(storage, imageUrl);
-    await deleteObject(storageRef);
-  } catch (error) {
-    console.error('Error deleting image:', error);
-  }
+export const deleteBookImage = async (_imageUrl: string): Promise<void> => {
+  // Cloudinary unsigned presets no permiten borrar desde el cliente.
+  // Las imágenes huérfanas se pueden limpiar manualmente desde el dashboard.
 };
