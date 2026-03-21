@@ -278,7 +278,7 @@ const EditBookPage = () => {
                 return (
                   <div key={i} className={cn(
                     'flex items-start gap-3 rounded-xl p-3',
-                    isOverdue ? 'gradient-card-warm border border-destructive/20' : 'bg-secondary/50 border border-border/50'
+                    isOverdue ? 'bg-destructive/5 border border-destructive/20' : 'bg-secondary/50 border border-border/50'
                   )}>
                     <div className="flex-1 min-w-0">
                       <p className="font-body text-sm font-semibold text-foreground">{book.assignedWithNames?.[i] || 'Usuario'}</p>
@@ -321,7 +321,7 @@ const EditBookPage = () => {
               <select
                 value={selectedUserId}
                 onChange={(e) => setSelectedUserId(e.target.value)}
-                className="flex h-10 w-full rounded-lg border border-border bg-input/60 px-4 font-body text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+                className="flex h-10 w-full rounded-lg border border-border bg-input/60 px-4 font-body text-base md:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
               >
                 <option value="">Seleccionar usuario...</option>
                 {users.map((u) => <option key={u.uid} value={u.uid}>{u.name} ({u.email})</option>)}

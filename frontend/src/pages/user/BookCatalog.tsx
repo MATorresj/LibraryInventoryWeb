@@ -68,7 +68,7 @@ const BookCatalog = () => {
           placeholder="Buscar por título o autor..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="flex h-11 w-full rounded-xl border border-border bg-input/60 pl-10 pr-4 font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all"
+          className="flex h-11 w-full rounded-xl border border-border bg-input/60 pl-10 pr-4 font-body text-base md:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all"
         />
       </motion.div>
 
