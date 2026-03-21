@@ -145,7 +145,7 @@ const BookCatalog = () => {
                   </div>
                 </div>
                 <div className="p-3">
-                  <h3 className="font-display text-base leading-tight line-clamp-2 text-foreground">{book.title}</h3>
+                  <h3 className="font-display text-base leading-snug line-clamp-2 text-foreground">{book.title}</h3>
                   <p className="font-body text-xs text-muted-foreground mt-0.5 line-clamp-1">{book.author}</p>
                 </div>
               </button>

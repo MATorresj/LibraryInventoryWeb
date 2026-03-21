@@ -213,7 +213,7 @@ const BooksManagement = () => {
                   </div>
                 </div>
                 <div className="p-3">
-                  <h3 className="font-display text-sm leading-tight text-foreground line-clamp-2">{book.title}</h3>
+                  <h3 className="font-display text-base leading-snug text-foreground line-clamp-2">{book.title}</h3>
                   <p className="mt-0.5 font-body text-xs text-muted-foreground">{book.author}</p>
                   <div className="flex items-center gap-2 mt-2">
                     <button
