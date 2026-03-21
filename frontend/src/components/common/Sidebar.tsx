@@ -49,7 +49,7 @@ const Sidebar = ({ open, onClose }: SidebarProps) => {
   const sidebarContent = (
     <div className="flex h-full flex-col">
       {/* Header */}
-      <div className="flex items-center justify-between px-5 py-5">
+      <div className="flex items-center justify-between px-5 pb-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
         <div className="flex items-center gap-3">
           <img src="/logo.png" alt="Hermanos en Cristo Bello" className="h-10 w-10 rounded-xl object-contain" />
           <div>
@@ -158,7 +158,7 @@ const Sidebar = ({ open, onClose }: SidebarProps) => {
               animate={{ x: 0 }}
               exit={{ x: -256 }}
               transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-              className="fixed left-0 top-0 z-50 h-screen w-64 border-r border-border bg-card shadow-elevated lg:hidden"
+              className="fixed left-0 top-0 z-50 h-[100dvh] w-64 border-r border-border bg-card shadow-elevated lg:hidden"
             >
               {sidebarContent}
             </motion.aside>
